@@ -1,0 +1,23 @@
+model User {
+  id                String            @id @default(uuid())
+  fullName          String
+  email             String            @unique
+  phoneNumber       String            @unique
+  password          String
+  role              Role              @default(AGENT)
+  status            UserStatus        @default(ACTIVE)
+  
+  refreshTokens     RefreshToken[]
+  passwordResets    PasswordReset[]
+  collectedCustomers Customer[]       @relation("AgentCustomers")
+  customerHistories CustomerHistory[] @relation("UpdatedByUser")
+  targets           Target[]          @relation("AgentTargets")
+  auditLogs         AuditLog[]
+  
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([role])
+  @@index([status])
+  @@index([email])
+}

@@ -1,0 +1,46 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider        = "prisma-client-js"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  AGENT
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+}
+
+enum TargetType {
+  GLOBAL
+  INDIVIDUAL
+}
+
+enum TargetPeriod {
+  DAILY
+  WEEKLY
+  MONTHLY
+  SPECIFIC_DATE
+}
+
+enum OtpType {
+  CUSTOMER_VERIFICATION
+  EMAIL_RESET
+  PHONE_RESET
+}
+
+enum ResetMethod {
+  EMAIL
+  PHONE
+}

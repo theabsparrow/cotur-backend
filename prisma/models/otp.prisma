@@ -1,0 +1,16 @@
+model Otp {
+  id            String    @id @default(uuid())
+  type          OtpType
+  target        String    // phone number or email
+  code          String
+  expiresAt     DateTime
+  attempts      Int       @default(0)
+  cooldownUntil DateTime?
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([target])
+  @@index([type])
+  @@index([target, type, expiresAt])
+}

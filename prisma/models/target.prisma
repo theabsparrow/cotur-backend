@@ -1,0 +1,17 @@
+model Target {
+  id           String       @id @default(uuid())
+  type         TargetType   @default(GLOBAL)
+  agentId      String?
+  agent        User?        @relation("AgentTargets", fields: [agentId], references: [id], onDelete: Cascade)
+  targetCount  Int
+  period       TargetPeriod
+  specificDate DateTime?
+  
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([type])
+  @@index([agentId])
+  @@index([period])
+  @@index([specificDate])
+}

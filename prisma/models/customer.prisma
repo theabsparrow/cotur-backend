@@ -1,0 +1,27 @@
+model Customer {
+  id                 String             @id @default(uuid())
+  name               String
+  phoneNumber        String
+  location           String
+  interestedProduct  String
+  verificationStatus VerificationStatus @default(PENDING)
+  
+  collectedById      String
+  collectedBy        User               @relation("AgentCustomers", fields: [collectedById], references: [id])
+  
+  collectionDate     DateTime           @default(now())
+  isDeleted          Boolean            @default(false)
+  deletedAt          DateTime?
+  
+  histories          CustomerHistory[]
+  
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([phoneNumber])
+  @@index([collectedById])
+  @@index([verificationStatus])
+  @@index([isDeleted])
+  @@index([collectionDate])
+  @@index([isDeleted, collectedById, collectionDate])
+}
