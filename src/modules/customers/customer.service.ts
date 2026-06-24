@@ -39,7 +39,7 @@ export class CustomerService {
     const messageBody = `Your customer verification OTP is ${otpCode}. Valid for 5 minutes.`;
     const smsSent = await SmsService.sendSms(phoneNumber, messageBody);
     if (!smsSent) {
-      throw new ApiError(500, "Failed to send verification OTP via SMS");
+      throw new ApiError(500, `Failed to send verification OTP via SMS ${otpCode}`);
     }
   }
 
